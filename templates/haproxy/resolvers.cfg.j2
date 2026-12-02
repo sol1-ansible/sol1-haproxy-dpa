@@ -1,0 +1,21 @@
+{% for resolver in haproxy_resolvers %}
+resolvers {{ resolver.name }}
+{% for nameserver in resolver.nameservers %}
+  nameserver {{ nameserver.name }} {{ nameserver.listen }}
+{% endfor %}
+{% if resolver.accepted_payload_size is defined %}
+  accepted_payload_size {{ resolver.accepted_payload_size }}
+{% endif %}
+{% if resolver.parse_resolv_conf | default(false) %}
+  parse-resolv-conf
+{% endif %}
+{% for status, period in (resolver.hold | default({})).items() %}
+  hold {{ status }} {{ period }}
+{% endfor %}
+{% if resolver.resolve_retries is defined %}
+  resolve_retries {{ resolver.resolve_retries }}
+{% endif %}
+{% for event, time in (resolver.timeout | default({})).items() %}
+  timeout {{ event }} {{ time }}
+{% endfor %}
+{% endfor %}

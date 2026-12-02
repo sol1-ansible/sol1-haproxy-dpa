@@ -1,0 +1,3 @@
+req_packages:
+  - python3-apt
+  - python3-debian

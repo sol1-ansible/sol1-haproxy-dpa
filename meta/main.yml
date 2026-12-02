@@ -1,0 +1,33 @@
+# meta file for sol1.haproxy_dpa
+---
+galaxy_info:
+  role_name: haproxy_dpa
+  namespace: sol1
+  author: Sol1
+  company: Sol1
+  description: >-
+    Install and configure HAProxy from inventory data, either by templating haproxy.cfg
+    directly or by bootstrapping the HAProxy Data Plane API and pushing the configuration
+    through it. Drop-in successor to sol1.haproxy.
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+    - name: EL
+      versions:
+        - "9"
+  galaxy_tags:
+    - haproxy
+    - dataplaneapi
+    - loadbalancer
+    - proxy
+    - networking
+    - web
+dependencies: []
