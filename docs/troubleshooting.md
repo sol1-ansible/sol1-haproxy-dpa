@@ -69,8 +69,11 @@ The POST succeeded but what dataplaneapi wrote back does not match the dataset u
 the diff filter. This happens when dataplaneapi normalises a keyword into a different
 spelling (for example dropping a default value), so the rendered line and the live line
 never compare equal. Read the assertion message: it names the section and the lines
-that differ. Adjust the dataset to the spelling dataplaneapi writes, or if the keyword
-is genuinely not representable, open an issue so the filter can learn to normalise it.
+that differ. Known rewrites (`cookie` option order, `deny_status` next to an
+`errorfile`) are already normalised by the filter. For a new one, first check the
+rewrite is behaviour-neutral with a throwaway HAProxy instance, then either adjust the
+dataset to the spelling dataplaneapi writes or add a rule to `_normalise_line` in
+`filter_plugins/haproxy_cfg_diff.py`.
 
 ### 409 Conflict on the push
 

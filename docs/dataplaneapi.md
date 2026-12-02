@@ -100,6 +100,12 @@ comments when it rewrites the file. Normalisation rules:
   defaults inheritance is detected, unless it refers to `unnamed_defaults_<n>`.
 * Lines inside a section are compared as a multiset, so order does not matter but
   duplicates do.
+* Keywords dataplaneapi rewrites in its own canonical form are normalised first:
+  the options after the name on a `cookie` line are sorted (HAProxy accepts them in
+  any order), and `deny_status`/`status` is dropped from an `http-request deny` or
+  `http-response deny` that has an `errorfile`, because HAProxy takes the status from
+  the file and ignores it anyway. Add to `_normalise_line` in the filter when
+  dataplaneapi rewrites something else.
 
 The filter output is printed by the sync task on every run, which is the quickest way to
 see why a host is or is not in sync.
